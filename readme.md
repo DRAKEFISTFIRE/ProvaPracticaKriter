@@ -1,9 +1,10 @@
 # Prueba Técnica: E-commerce (Maquetación + Carrito)
 
 <p align="center">
-    <img src="https://img.icons8.com/ios-filled/100/000000/shopping-cart.png" alt="E-commerce Icon" width="80" />
-    <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/design/J4GBHbEe2tWAUP37oDleBG/FrontEnd?node-id=0-1&embed-host=share" allowfullscreen></iframe>
-    <br>
+    <img src="https://www.kriter.net/image/catalog/technical-test/template-frontend.png" alt="E-commerce Icon" width="100%" />
+    <a href="/resources/design.pdf" target="_blank">
+        📁 Resources Design (Figma)
+    </a>
 </p>
 
 <p align="center">
