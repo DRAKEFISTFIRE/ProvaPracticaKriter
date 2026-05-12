@@ -43,14 +43,12 @@
         <!-- Precio antiguo -->
         <div class="mb-3">
             <label class="form-label">Precio anterior (opcional)</label>
-            <input type="number" class="form-control" id="oldPrice">
+            <input type="number" class="form-control" id="old_price">
         </div>
 
-        <!-- Imagen -->
-        <div class="mb-3">
-            <label class="form-label">Imagen URL</label>
-            <input type="text" class="form-control" id="image" placeholder="/static/resources/product1.jpg">
-        </div>
+        <select class="form-control" id="imageSelect">
+            <option value="">Selecciona una imagen</option>
+        </select>
 
         <!-- Preview -->
         <img id="preview" class="preview-img">
@@ -65,43 +63,85 @@
 </div>
 
 <script>
-const form = document.getElementById("productForm");
-const imageInput = document.getElementById("image");
+const imageSelect = document.getElementById("imageSelect");
 const preview = document.getElementById("preview");
 
-// preview imagen
-imageInput.addEventListener("input", () => {
-    preview.src = imageInput.value;
-    preview.style.display = imageInput.value ? "block" : "none";
+async function loadImages() {
+    const res = await fetch("/images");
+    const images = await res.json();
+
+    imageSelect.innerHTML = "";
+
+    // placeholder obligatorio
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Selecciona una imagen";
+    placeholder.selected = true;
+    placeholder.disabled = true;
+    imageSelect.appendChild(placeholder);
+
+    images.forEach(img => {
+        const option = document.createElement("option");
+        option.value = img;
+        option.textContent = img;
+        imageSelect.appendChild(option);
+    });
+
+    preview.style.display = "none";
+}
+
+imageSelect.addEventListener("change", () => {
+    if (!imageSelect.value) {
+        preview.style.display = "none";
+        return;
+    }
+
+    preview.src = "/static/" + imageSelect.value;
+    preview.style.display = "block";
 });
 
-// submit
-form.addEventListener("submit", async (e) => {
+document.getElementById("productForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
+    const title = document.getElementById("title").value.trim();
+    const priceValue = document.getElementById("price").value;
+    const oldPriceValue = document.getElementById("old_price").value;
+    const image = imageSelect.value;
+
+    if (!title) return alert("Falta nombre");
+    if (!priceValue) return alert("Falta precio");
+    if (!image) return alert("Falta imagen");
+
     const data = {
-        title: document.getElementById("title").value,
-        price: parseFloat(document.getElementById("price").value),
-        oldPrice: document.getElementById("oldPrice").value || null,
-        image: document.getElementById("image").value
+        title,
+        price: parseFloat(priceValue),
+        old_price: oldPriceValue ? parseFloat(oldPriceValue) : null,
+        image,
+        discount: null
     };
+
+    console.log("ENVIANDO:", data);
 
     const res = await fetch("/products", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify(data)
     });
 
+    const result = await res.json();
+
     if (res.ok) {
-        alert("Producto creado correctamente");
-        form.reset();
+        alert("Producto creado");
+        e.target.reset();
+        imageSelect.value = "";
         preview.style.display = "none";
     } else {
-        alert("Error al crear producto");
+        console.log(result);
+        alert(result.error || "Error creando producto");
     }
 });
+
+document.addEventListener("DOMContentLoaded", loadImages);
 </script>
 
 </body>
