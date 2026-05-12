@@ -185,7 +185,7 @@
     ========================================= */
     .banner{
         position:relative;
-        height:420px;
+        height:480px;
 
         overflow:hidden;
 
@@ -193,31 +193,19 @@
         background-position:center;
     }
 
-    .banner::after{
-        content:"";
-        position:absolute;
-        inset:0;
-
-        background:linear-gradient(
-            to top,
-            rgba(0,0,0,0.45),
-            rgba(0,0,0,0.1)
-        );
-    }
-
     .banner-content{
         position:absolute;
         z-index:2;
-
-        left:20px;
+        width: 360px;
+        left:120px;
         right:20px;
-        bottom:40px;
+        top:80px; /* antes bottom */
     }
 
     .banner-content h1{
         font-size:28px;
         line-height:1.1;
-        font-weight:900;
+        font-weight:700;
 
         color:white;
 
@@ -225,6 +213,7 @@
     }
 
     .banner-content p{
+        display: none;
         font-size:14px;
         line-height:1.5;
 
@@ -232,12 +221,9 @@
 
         max-width:90%;
     }
-
     /* FLECHAS */
     .arrow{
-        width:42px;
-        height:42px;
-
+        background: black;
         border:none;
         backdrop-filter:blur(10px);
 
@@ -252,11 +238,11 @@
     }
 
     .arrow.left{
-        left:12px;
+        left:2px;
     }
 
     .arrow.right{
-        right:12px;
+        right:2px;
     }
 
     /* =========================================
@@ -519,21 +505,37 @@
     .footer-left p{
         font-size:13px;
     }
+    .footer::after{
+        content:"";
+        width:100%;
+        height:1px;
+        background:#ddd;
+        margin:15px 0;
+        order:2;
+    }
+    .footer-left {
+        order: 3;
+    }
 
     .footer-right{
         display:flex;
         flex-direction:column;
         gap:10px;
+        order: 2;
     }
 
     .footer-right span{
         display:none;
     }
-
+    
+    .footer-right a.active{
+        color: rgb(54, 51, 51) !important;
+    }
+    
     .footer-right a{
         font-size:12px;
 
         text-decoration:none;
-        color:black;
+        color:rgb(255, 255, 255);
     }
 }
