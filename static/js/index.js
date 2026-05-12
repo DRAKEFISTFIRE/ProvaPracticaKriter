@@ -8,7 +8,7 @@ const products = [
         title: "NEW BALANCE ZAPATILLAS",
         price: 78,
         oldPrice: 120,
-        image: "../../resources/product1.jpg",
+        image: "static/resources/product1.jpg",
         descompte: true,
         discount: "35%"
     },
@@ -17,7 +17,7 @@ const products = [
         title: "XTI CHANCLAS MUJER ROSA",
         price: 19.99,
         oldPrice: null,
-        image: "../../resources/product2.jpg",
+        image: "static/resources/product2.jpg",
         descompte: false
     },
     {
@@ -25,7 +25,7 @@ const products = [
         title: "SKECHER DEPORTIVAS NIÑA",
         price: 41.25,
         oldPrice: 63,
-        image: "../../resources/product3.jpg",
+        image: "static/resources/product3.jpg",
         descompte: false
     },
     {
@@ -33,7 +33,7 @@ const products = [
         title: "MUNICH ZAPATILLAS NIÑO",
         price: 53.99,
         oldPrice: 64,
-        image: "../../resources/product4.jpg",
+        image: "static/resources/product4.jpg",
         descompte: false
     }
 ];

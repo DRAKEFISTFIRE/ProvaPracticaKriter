@@ -1,4 +1,4 @@
-from flask import Flask, send_from_directory
+from flask import Flask, render_template
 from models.models import db
 
 from controller.product_controller import product_bp
@@ -14,11 +14,9 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
 
-
-# HOME -> index.html
 @app.route('/')
 def home():
-    return send_from_directory('src', 'index.html')
+    return render_template('index.html')
 
 
 # blueprints
