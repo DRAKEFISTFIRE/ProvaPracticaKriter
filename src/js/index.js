@@ -8,28 +8,33 @@ const products = [
         title: "NEW BALANCE ZAPATILLAS",
         price: 78,
         oldPrice: 120,
-        image: "../../resources/product1.jpg"
+        image: "../../resources/product1.jpg",
+        descompte: true,
+        discount: "35%"
     },
     {
         id: 2,
         title: "XTI CHANCLAS MUJER ROSA",
         price: 19.99,
         oldPrice: null,
-        image: "../../resources/product2.jpg"
+        image: "../../resources/product2.jpg",
+        descompte: false
     },
     {
         id: 3,
         title: "SKECHER DEPORTIVAS NIÑA",
         price: 41.25,
         oldPrice: 63,
-        image: "../../resources/product3.jpg"
+        image: "../../resources/product3.jpg",
+        descompte: false
     },
     {
         id: 4,
         title: "MUNICH ZAPATILLAS NIÑO",
         price: 53.99,
         oldPrice: 64,
-        image: "../../resources/product4.jpg"
+        image: "../../resources/product4.jpg",
+        descompte: false
     }
 ];
 
@@ -56,11 +61,26 @@ function renderProducts(){
         card.classList.add("product-card");
 
         card.innerHTML = `
-            <img 
-                src="${product.image}" 
-                alt="${product.title}"
-                class="product-image"
-            >
+
+            <div class="product-image-wrapper">
+
+                ${
+                    product.descompte
+                    ? `
+                        <span class="discount-badge">
+                            - ${product.discount}
+                        </span>
+                    `
+                    : ""
+                }
+
+                <img 
+                    src="${product.image}" 
+                    alt="${product.title}"
+                    class="product-image"
+                >
+
+            </div>
 
             <div class="product-info">
 
@@ -68,11 +88,17 @@ function renderProducts(){
                     ${product.title}
                 </h3>
 
+                <div class="product-bottom">
+
                 <div class="product-price">
 
                     ${
                         product.oldPrice
-                        ? `<span class="old-price">${product.oldPrice}€</span>`
+                        ? `
+                            <span class="old-price">
+                                ${product.oldPrice}€
+                            </span>
+                        `
                         : ""
                     }
 
