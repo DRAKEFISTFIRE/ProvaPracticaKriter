@@ -528,9 +528,6 @@
         display:none;
     }
     
-    .footer-right a.active{
-        color: rgb(54, 51, 51) !important;
-    }
     
     .footer-right a{
         font-size:12px;
