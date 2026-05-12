@@ -1,3 +1,104 @@
-body {
-    font-family: 'Montserrat', Arial, sans-serif;
+body{
+    margin:0;
+    font-family:'Montserrat', Arial, sans-serif;
+    background:white;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    height:85px;
+    background:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 70px;
+
+    border-bottom:1px solid #ececec;
+}
+
+/* LOGO */
+.logo{
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:1px;
+    cursor:pointer;
+}
+
+/* LINKS */
+.nav-links{
+    display:flex;
+    align-items:center;
+    margin-top: 15px;
+    gap:70px;
+
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:black;
+    font-size:15px;
+    font-weight:500;
+
+    position:relative;
+    padding-bottom:8px;
+
+    transition:0.3s ease;
+}
+
+/* EFECTO HOVER */
+.nav-links a::after{
+    content:"";
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:0%;
+    height:2px;
+
+    background:black;
+
+    transition:0.35s ease;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* LINK ACTIVO */
+.nav-links .active::after{
+    width:100%;
+}
+
+/* OUTLET */
+.nav-links .outlet{
+    color:#18a34a;
+}
+
+.nav-links .outlet::after{
+    background:#18a34a;
+}
+
+/* ICONOS */
+.icons{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.icons img{
+    width:22px;
+    height:22px;
+
+    cursor:pointer;
+
+    transition:0.3s ease;
+}
+
+.icons img:hover{
+    transform:scale(1.12);
 }
