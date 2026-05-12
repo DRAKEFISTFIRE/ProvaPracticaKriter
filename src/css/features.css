@@ -1,0 +1,45 @@
+.features{
+    width:100%;
+    max-width:1200px;
+    font-family:'Montserrat', Arial, sans-serif;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+
+    padding:0 20px;
+}
+
+.feature-card{
+    background:#B5ECD3;
+
+    padding:25px 20px;
+
+    text-align:center;
+
+    border-radius:6px;
+
+    transition:0.3s ease;
+}
+
+.feature-card.active{
+    background:#4CA67D;
+    color:white;
+}
+
+.feature-card i{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.feature-card h3{
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.feature-card p{
+    font-size:13px;
+    line-height:1.4;
+}
+
