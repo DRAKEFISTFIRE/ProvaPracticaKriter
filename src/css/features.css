@@ -11,7 +11,7 @@
 }
 
 .feature-card{
-    background:#B5ECD3;
+    background:#B5ECD3 !important;
 
     padding:25px 20px;
 
@@ -22,10 +22,6 @@
     transition:0.3s ease;
 }
 
-.feature-card.active{
-    background:#4CA67D;
-    color:white;
-}
 
 .feature-card i{
     font-size:35px;
@@ -43,3 +39,15 @@
     line-height:1.4;
 }
 
+
+.feature-card:hover {
+    background: #4CA67D !important;
+    color: white;
+    padding:25px 20px;
+
+    text-align:center;
+
+    border-radius:6px;
+
+    transition:0.3s ease;
+}
